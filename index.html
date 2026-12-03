@@ -49,6 +49,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
 .quote-source{font-size:11px;color:var(--muted)}
 .quote-hint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;padding-top:11px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.65px;text-transform:uppercase;color:var(--muted)}
 .quote-arrow{font-size:17px;color:var(--moss)}
+.focus-box{margin:16px 0 8px;padding:16px;border-radius:16px;background:var(--bg);text-align:center}
+.focus-word{min-height:34px;margin:8px 0 14px;font:italic 23px/1.35 Georgia,serif;color:var(--ink)}
+.alarm-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:15px}
+.alarm-option{min-height:82px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);text-align:left;white-space:normal}
+.alarm-option[aria-pressed="true"]{border:2px solid var(--moss);background:var(--sage)}
+.alarm-option:disabled{opacity:.55}
+.alarm-option strong,.alarm-option small{display:block}
+.alarm-option strong{font-size:13px}.alarm-option small{margin-top:4px;font-size:11px;color:var(--muted);font-weight:400}
+.alarm-status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:12px}
 @media(min-width:600px){.app{padding:32px 28px 56px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{margin:14px 0}}
 </style>
 </head>
@@ -71,10 +80,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
 <section class="card">
  <div class="eyebrow">Your practice</div>
  <div class="timer"><div class="clock" id="clock">15:00</div><div id="timerStatus" aria-live="polite" style="color:var(--muted);font-size:13px;margin-bottom:16px">A moment just for you.</div>
- <div class="row center"><button id="start">Begin</button><button class="secondary" id="reset">Reset</button></div><div style="font-size:11px;color:var(--muted);margin-top:10px">A soft chime plays when time is up; vibration works on supported devices. Keep Yogi open in Safari for the most reliable cue.</div></div>
+ <div class="row center"><button id="start">Begin</button><button class="secondary" id="reset">Reset</button></div><div style="font-size:11px;color:var(--muted);margin-top:10px">Your chosen cue plays when time is up. Keep Yogi open in Safari for the most reliable cue.</div></div>
  <div class="field"><label for="duration">SESSION LENGTH</label><select id="duration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="custom">Custom length…</option></select></div>
  <div class="field" id="customDurationField" hidden><label for="customDuration">CUSTOM LENGTH (1–180 MINUTES)</label><input id="customDuration" type="number" inputmode="numeric" min="1" max="180" step="1" value="25" aria-describedby="customDurationHint"><small id="customDurationHint" style="display:block;color:var(--muted);font-size:11px;margin-top:5px">Enter any whole number of minutes; the timer updates when you finish editing.</small></div>
- <div class="field"><label for="theme">COLOR SCHEME</label><select id="theme"><option value="forest">Forest green</option><option value="sunset">Golden hour</option></select></div>
+ <div class="focus-box"><div class="eyebrow">Meditation focus</div><div class="focus-word" id="focusWord" aria-live="polite">Choose a gentle focus for this session.</div><button class="secondary" id="newFocus" type="button">Choose a focus</button></div>
 </section>
 <section class="card">
  <div class="eyebrow">After your practice</div><h2 style="font:500 24px Georgia,serif;margin:8px 0">A few reflections</h2>
@@ -85,6 +94,22 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
  <p id="saveHint" style="font-size:11px;color:var(--muted);text-align:center;margin:9px 0 0">Complete your meditation timer to unlock saving your session.</p>
 </section>
 </div>
+<section class="card" aria-labelledby="alarmHeading">
+ <div class="eyebrow">Personalize your practice</div><h2 id="alarmHeading" style="font:500 24px Georgia,serif;margin:5px 0 0">A gentle ending</h2>
+ <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Choose a cue for the end of your session. Tap an option to hear or feel a short preview.</p>
+ <div class="alarm-options" role="group" aria-label="Timer ending cue">
+  <button class="alarm-option" type="button" data-alarm="chime" aria-pressed="true"><strong>Soft chime</strong><small>A quiet, rising three-note tone</small></button>
+  <button class="alarm-option" type="button" data-alarm="bowl" aria-pressed="false"><strong>Singing bowl</strong><small>A warm, lingering resonance</small></button>
+  <button class="alarm-option" type="button" data-alarm="bells" aria-pressed="false"><strong>Gentle bells</strong><small>Three light, clear notes</small></button>
+  <button class="alarm-option" id="vibrationOption" type="button" data-alarm="vibration" aria-pressed="false"><strong>Vibration only</strong><small id="vibrationLabel">A short vibration preview</small></button>
+ </div>
+ <p class="alarm-status" id="alarmStatus" role="status" aria-live="polite"></p>
+ <p id="vibrationNote" style="font-size:11px;color:var(--muted);margin:4px 0 0" hidden>Vibration-only isn’t available in iPhone Safari. Choose one of the sounds instead.</p>
+</section>
+<section class="card" aria-labelledby="appearanceHeading">
+ <div class="eyebrow">Make it yours</div><h2 id="appearanceHeading" style="font:500 24px Georgia,serif;margin:5px 0 0">Appearance</h2>
+ <div class="field" style="margin-bottom:0"><label for="theme">COLOR SCHEME</label><select id="theme"><option value="forest">Forest green</option><option value="sunset">Golden hour</option></select></div>
+</section>
 <section class="card">
  <div class="eyebrow">Your consistency</div>
  <div class="month-head"><button class="secondary" id="prevMonth" aria-label="Previous month">‹</button><div class="month-name" id="calendarMonth">Month</div><button class="secondary" id="nextMonth" aria-label="Next month">›</button></div>
@@ -100,7 +125,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
  <div class="eyebrow">Words for the present</div><h2 style="font:500 24px Georgia,serif;margin:5px 0 0">Gentle reminders</h2>
  <button class="quote-card" id="nextQuote" type="button" aria-label="Show another quote">
   <span class="quote-content" aria-live="polite" aria-atomic="true"><span class="quote-text" id="quoteText"></span><span class="quote-meta"><span class="quote-author" id="quoteAuthor"></span><span class="quote-source" id="quoteSource"></span></span></span>
-  <span class="quote-hint"><span><span id="quoteCount"></span> · Tap for another quote</span><span class="quote-arrow" aria-hidden="true">↗</span></span>
+  <span class="quote-hint"><span>Tap for another quote</span><span class="quote-arrow" aria-hidden="true">↗</span></span>
  </button>
 </section>
 <footer>Your practice is personal. Progress, not perfection.<br>Sessions are saved on this device in this browser.</footer>
@@ -109,26 +134,114 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
 (()=>{
 const $=id=>document.getElementById(id), KEY='still-meditation-v1';
 const quotes=[
- {text:'Men are disturbed not by things, but by the views which they take of things.',author:'Epictetus',source:'Enchiridion, V'},
- {text:'Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.',author:'Epictetus',source:'Enchiridion, VIII'},
- {text:'That which is not good for the bee-hive, cannot be good for the bee.',author:'Marcus Aurelius',source:'Meditations, Book VI'},
- {text:'That only which is present is that which either of them can lose.',author:'Marcus Aurelius',source:'Meditations, Book II'},
- {text:'If it is not fitting, do it not. If it is not true, speak it not.',author:'Marcus Aurelius',source:'Meditations, Book XII'},
- {text:'He who knows himself is intelligent.',author:'Laozi',source:'Tao Teh King, 33 · trans. James Legge'},
- {text:'The journey of a thousand li commenced with a single step.',author:'Laozi',source:'Tao Teh King, 64 · trans. James Legge'},
- {text:'The unexamined life is not worth living.',author:'Socrates',source:'Apology, as recorded by Plato'},
- {text:'There is nothing either good or bad but thinking makes it so.',author:'William Shakespeare',source:'Hamlet, II.ii'},
- {text:'Nothing can bring you peace but yourself.',author:'Ralph Waldo Emerson',source:'Self-Reliance'},
- {text:'Life only avails, not the having lived.',author:'Ralph Waldo Emerson',source:'Self-Reliance'},
- {text:'To be awake is to be alive.',author:'Henry David Thoreau',source:'Walden'},
- {text:'I wanted to live deep and suck out all the marrow of life.',author:'Henry David Thoreau',source:'Walden'},
- {text:'Tell me, what is it you plan to do with your one wild and precious life?',author:'Mary Oliver',source:'The Summer Day'},
- {text:'Better than a thousand hollow words is one word that brings peace.',author:'The Buddha',source:'Dhammapada, 100 · trans. Thomas Byrom'},
- {text:'We suffer more often in imagination than in reality.',author:'Seneca',source:'Moral Letters to Lucilius, 13.4 · trans. Richard Gummere'}
+ {text:'If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.',author:'The Buddha (traditional)',source:'Dhammapada, 1.2 · trans. F. Max Müller'},
+ {text:'Hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.',author:'The Buddha (traditional)',source:'Dhammapada, 1.5 · trans. F. Max Müller'},
+ {text:'Those who know this, their quarrels cease at once.',author:'The Buddha (traditional)',source:'Dhammapada, 1.6 · trans. F. Max Müller'},
+ {text:'Those who see truth in untruth, and untruth in truth, never arrive at truth.',author:'The Buddha (traditional)',source:'Dhammapada, 1.12 · trans. F. Max Müller'},
+ {text:'As rain breaks through an ill-thatched house, passion will break through an unreflecting mind.',author:'The Buddha (traditional)',source:'Dhammapada, 1.14 · trans. F. Max Müller'},
+ {text:'Earnestness is the path of immortality; thoughtlessness the path of death.',author:'The Buddha (traditional)',source:'Dhammapada, 2.21 · trans. F. Max Müller'},
+ {text:'These wise people, meditative, steady, attain to Nirvana, the highest happiness.',author:'The Buddha (traditional)',source:'Dhammapada, 2.23 · trans. F. Max Müller'},
+ {text:'By rousing himself, by earnestness, by restraint and control, the wise man may make an island no flood can overwhelm.',author:'The Buddha (traditional)',source:'Dhammapada, 2.25 · trans. F. Max Müller'},
+ {text:'The wise man strides on, when the thoughtless is still waking.',author:'The Buddha (traditional)',source:'Dhammapada, 2.29 · trans. F. Max Müller'},
+ {text:'It is good to tame the mind, which is difficult to hold in and flighty; a tamed mind brings happiness.',author:'The Buddha (traditional)',source:'Dhammapada, 3.35 · trans. F. Max Müller'},
+ {text:'Thoughts well guarded bring happiness.',author:'The Buddha (traditional)',source:'Dhammapada, 3.36 · trans. F. Max Müller'},
+ {text:'As a solid rock is not shaken by the wind, wise people falter not amidst blame or praise.',author:'The Buddha (traditional)',source:'Dhammapada, 6.81 · trans. F. Max Müller'},
+ {text:'Wise people become serene, like a deep, smooth, and still lake.',author:'The Buddha (traditional)',source:'Dhammapada, 6.82 · trans. F. Max Müller'},
+ {text:'One word of sense is better, which if a man hears, he becomes quiet.',author:'The Buddha (traditional)',source:'Dhammapada, 8.100 · trans. F. Max Müller'},
+ {text:'He who conquers himself is the greatest victor.',author:'The Buddha (traditional)',source:'Dhammapada, 8.103 · trans. F. Max Müller'},
+ {text:'Let him watch himself carefully.',author:'The Buddha (traditional)',source:'Dhammapada, 12.157 · trans. F. Max Müller'},
+ {text:'Self is the lord of self; who else could be the lord?',author:'The Buddha (traditional)',source:'Dhammapada, 12.160 · trans. F. Max Müller'},
+ {text:'Contentedness is the best riches.',author:'The Buddha (traditional)',source:'Dhammapada, 15.204 · trans. F. Max Müller'},
+ {text:'Overcome anger by love, evil by good, the greedy by liberality, and the liar by truth.',author:'The Buddha (traditional)',source:'Dhammapada, 17.223 · trans. F. Max Müller'},
+ {text:'You yourselves must make an effort; the Tathagatas are only preachers.',author:'The Buddha (traditional)',source:'Dhammapada, 20.276 · trans. F. Max Müller'},
+ {text:'The highest excellence is like water.',author:'Laozi (traditional)',source:'Tao Teh King, 8 · trans. James Legge'},
+ {text:'Let it be still, and it will gradually become clear.',author:'Laozi (traditional)',source:'Tao Teh King, 15 · trans. James Legge'},
+ {text:'The partial becomes complete; the crooked, straight; the empty, full; the worn out, new.',author:'Laozi (traditional)',source:'Tao Teh King, 22 · trans. James Legge'},
+ {text:'He who stands on tiptoe does not stand firm.',author:'Laozi (traditional)',source:'Tao Teh King, 24 · trans. James Legge'},
+ {text:'He who knows himself is intelligent.',author:'Laozi (traditional)',source:'Tao Teh King, 33 · trans. James Legge'},
+ {text:'The Tao in its regular course does nothing, and so there is nothing which it does not do.',author:'Laozi (traditional)',source:'Tao Teh King, 37 · trans. James Legge'},
+ {text:'Returning is the movement of the Tao.',author:'Laozi (traditional)',source:'Tao Teh King, 40 · trans. James Legge'},
+ {text:'The softest thing in the world overcomes the hardest.',author:'Laozi (traditional)',source:'Tao Teh King, 43 · trans. James Legge'},
+ {text:'The pursuit of learning is to increase day by day; the practice of the Tao is to diminish day by day.',author:'Laozi (traditional)',source:'Tao Teh King, 48 · trans. James Legge'},
+ {text:'Those who know do not speak; those who speak do not know.',author:'Laozi (traditional)',source:'Tao Teh King, 56 · trans. James Legge'},
+ {text:'Recompense injury with kindness.',author:'Laozi (traditional)',source:'Tao Teh King, 63 · trans. James Legge'},
+ {text:'The journey of a thousand li commenced with a single step.',author:'Laozi (traditional)',source:'Tao Teh King, 64 · trans. James Legge'},
+ {text:'To know, and yet think we do not know, is the highest attainment.',author:'Laozi (traditional)',source:'Tao Teh King, 71 · trans. James Legge'},
+ {text:'The soft and weak are the companions of life.',author:'Laozi (traditional)',source:'Tao Teh King, 76 · trans. James Legge'},
+ {text:'Sincere words are not fine; fine words are not sincere.',author:'Laozi (traditional)',source:'Tao Teh King, 81 · trans. James Legge'},
+ {text:'That which is not good for the bee-hive, cannot be good for the bee.',author:'Marcus Aurelius',source:'Meditations, 6.54 · trans. George Long'},
+ {text:'That only which is present is that which either of them can lose.',author:'Marcus Aurelius',source:'Meditations, 2.14 · trans. George Long'},
+ {text:'If it is not fitting, do it not. If it is not true, speak it not.',author:'Marcus Aurelius',source:'Meditations, 12.17 · trans. George Long'},
+ {text:'Of human life the time is a point, and the substance is in a flux.',author:'Marcus Aurelius',source:'Meditations, 2.17 · trans. George Long'},
+ {text:'No longer talk at all about the kind of man that a good man ought to be, but be such.',author:'Marcus Aurelius',source:'Meditations, 10.16 · trans. George Long'},
+ {text:'The soul becomes dyed with the colour of its thoughts.',author:'Marcus Aurelius',source:'Meditations, 5.16 · trans. George Long'},
+ {text:'The universe is transformation; life is opinion.',author:'Marcus Aurelius',source:'Meditations, 4.3 · trans. George Long'},
+ {text:'Time is a river of passing events, and strong is its current.',author:'Marcus Aurelius',source:'Meditations, 4.43 · trans. George Long'},
+ {text:'Men exist for the sake of one another. Teach them then, or bear with them.',author:'Marcus Aurelius',source:'Meditations, 8.59 · trans. George Long'},
+ {text:'Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.',author:'Marcus Aurelius',source:'Meditations, 7.59 · trans. George Long'},
+ {text:'Do not act as if thou wert going to live ten thousand years. Death hangs over thee.',author:'Marcus Aurelius',source:'Meditations, 4.17 · trans. George Long'},
+ {text:'The best way of avenging thyself is not to become like the wrong doer.',author:'Marcus Aurelius',source:'Meditations, 6.6 · trans. George Long'},
+ {text:'Some things are in our control and others not.',author:'Epictetus',source:'Enchiridion, 1 · trans. Thomas Wentworth Higginson'},
+ {text:'Men are disturbed not by things, but by the views which they take of things.',author:'Epictetus',source:'Enchiridion, 5 · trans. Thomas Wentworth Higginson'},
+ {text:'Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.',author:'Epictetus',source:'Enchiridion, 8 · trans. Thomas Wentworth Higginson'},
+ {text:'Never say of anything, “I have lost it,” but, “I have given it back.”',author:'Epictetus',source:'Enchiridion, 11 · trans. Thomas Wentworth Higginson'},
+ {text:'If you wish to improve, be content to appear clueless or stupid in extraneous matters.',author:'Epictetus',source:'Enchiridion, 13 · trans. Thomas Wentworth Higginson'},
+ {text:'Remember that you are an actor in a drama, of such a kind as the author chooses.',author:'Epictetus',source:'Enchiridion, 17 · trans. Thomas Wentworth Higginson'},
+ {text:'It is difficulties that show what men are.',author:'Epictetus',source:'Discourses, 1.24 · trans. George Long'},
+ {text:'First tell yourself what sort of person you want to be; then do what you have to do.',author:'Epictetus',source:'Discourses, 3.23 · trans. George Long'},
+ {text:'When you are offended at any man’s fault, turn to yourself and study your own failings.',author:'Epictetus',source:'Enchiridion, 42 · trans. Thomas Wentworth Higginson'},
+ {text:'Freedom is not procured by a full enjoyment of what is desired, but by controlling the desire.',author:'Epictetus',source:'Enchiridion, 14 · trans. George Long'},
+ {text:'The happy life is one which is in accordance with its own nature.',author:'Seneca',source:'On the Happy Life, 3 · trans. Aubrey Stewart'},
+ {text:'It is not that we have a short time to live, but that we waste a great deal of it.',author:'Seneca',source:'On the Shortness of Life, 1 · trans. Aubrey Stewart'},
+ {text:'Life is long enough, if you know how to use it.',author:'Seneca',source:'On the Shortness of Life, 2 · trans. Aubrey Stewart'},
+ {text:'While we are postponing, life speeds by.',author:'Seneca',source:'On the Shortness of Life, 9 · trans. Aubrey Stewart'},
+ {text:'It is not the man who has too little, but the man who craves more, that is poor.',author:'Seneca',source:'Moral Letters to Lucilius, 2.6 · trans. Richard Gummere'},
+ {text:'Associate with those who will make a better man of you. Welcome those whom you yourself can improve.',author:'Seneca',source:'Moral Letters to Lucilius, 7.8 · trans. Richard Gummere'},
+ {text:'As long as you live, keep learning how to live.',author:'Seneca',source:'Moral Letters to Lucilius, 76.3 · trans. Richard Gummere'},
+ {text:'We suffer more often in imagination than in reality.',author:'Seneca',source:'Moral Letters to Lucilius, 13.4 · trans. Richard Gummere'},
+ {text:'To be awake is to be alive.',author:'Henry David Thoreau',source:'Walden, “Where I Lived, and What I Lived For”'},
+ {text:'I wanted to live deep and suck out all the marrow of life.',author:'Henry David Thoreau',source:'Walden, “Where I Lived, and What I Lived For”'},
+ {text:'The mass of men lead lives of quiet desperation.',author:'Henry David Thoreau',source:'Walden, “Economy”'},
+ {text:'Our life is frittered away by detail. Simplify, simplify.',author:'Henry David Thoreau',source:'Walden, “Where I Lived, and What I Lived For”'},
+ {text:'I went to the woods because I wished to live deliberately, to front only the essential facts of life.',author:'Henry David Thoreau',source:'Walden, “Where I Lived, and What I Lived For”'},
+ {text:'To affect the quality of the day, that is the highest of arts.',author:'Henry David Thoreau',source:'Walden, “Where I Lived, and What I Lived For”'},
+ {text:'Live in each season as it passes; breathe the air, drink the drink, taste the fruit.',author:'Henry David Thoreau',source:'Walden, “Spring”'},
+ {text:'I know of no more encouraging fact than the unquestionable ability of man to elevate his life by conscious endeavor.',author:'Henry David Thoreau',source:'Walden, “Conclusion”'},
+ {text:'Nothing can bring you peace but yourself.',author:'Ralph Waldo Emerson',source:'“Self-Reliance”'},
+ {text:'Life only avails, not the having lived.',author:'Ralph Waldo Emerson',source:'“Self-Reliance”'},
+ {text:'Trust thyself: every heart vibrates to that iron string.',author:'Ralph Waldo Emerson',source:'“Self-Reliance”'},
+ {text:'Nothing is at last sacred but the integrity of your own mind.',author:'Ralph Waldo Emerson',source:'“Self-Reliance”'},
+ {text:'The eye is the first circle; the horizon which it forms is the second.',author:'Ralph Waldo Emerson',source:'“Circles”'},
+ {text:'There is nothing either good or bad but thinking makes it so.',author:'William Shakespeare',source:'Hamlet, 2.2'},
+ {text:'To be, or not to be: that is the question.',author:'William Shakespeare',source:'Hamlet, 3.1'},
+ {text:'Brevity is the soul of wit.',author:'William Shakespeare',source:'Hamlet, 2.2'},
+ {text:'The readiness is all.',author:'William Shakespeare',source:'Hamlet, 5.2'},
+ {text:'The rest is silence.',author:'William Shakespeare',source:'Hamlet, 5.2'},
+ {text:'We know what we are, but know not what we may be.',author:'William Shakespeare',source:'Hamlet, 4.5'},
+ {text:'Give every man thine ear, but few thy voice.',author:'William Shakespeare',source:'Hamlet, 1.3'},
+ {text:'The unexamined life is not worth living.',author:'Socrates (as recorded by Plato)',source:'Apology, 38a · trans. Benjamin Jowett'},
+ {text:'To fear death is only to think ourselves wise, without being wise.',author:'Socrates (as recorded by Plato)',source:'Apology, 29a · trans. Benjamin Jowett'},
+ {text:'The difficulty is not to avoid death, but to avoid unrighteousness.',author:'Socrates (as recorded by Plato)',source:'Apology, 39b · trans. Benjamin Jowett'},
+ {text:'I shall never cease from the practice and teaching of philosophy.',author:'Socrates (as recorded by Plato)',source:'Apology, 29d · trans. Benjamin Jowett'},
+ {text:'No evil can happen to a good man, either in life or after death.',author:'Socrates (as recorded by Plato)',source:'Apology, 41d · trans. Benjamin Jowett'},
+ {text:'The hour of departure has arrived, and we go our ways; I to die, and you to live.',author:'Socrates (as recorded by Plato)',source:'Apology, 42a · trans. Benjamin Jowett'},
+ {text:'Is it not pleasant to learn with a constant perseverance and application?',author:'Confucius (as recorded in the Analects)',source:'Analects, 1.1 · trans. James Legge'},
+ {text:'The superior man is modest in his speech, but exceeds in his actions.',author:'Confucius (as recorded in the Analects)',source:'Analects, 14.29 · trans. James Legge'},
+ {text:'When we see men of worth, we should think of equaling them; when we see men of a contrary character, we should turn inwards.',author:'Confucius (as recorded in the Analects)',source:'Analects, 4.17 · trans. James Legge'},
+ {text:'The superior man is satisfied and composed; the mean man is always full of distress.',author:'Confucius (as recorded in the Analects)',source:'Analects, 7.36 · trans. James Legge'},
+ {text:'Is virtue a thing remote? I wish to be virtuous, and lo! virtue is at hand.',author:'Confucius (as recorded in the Analects)',source:'Analects, 7.30 · trans. James Legge'},
+ {text:'The wise find pleasure in water; the virtuous find pleasure in hills.',author:'Confucius (as recorded in the Analects)',source:'Analects, 6.23 · trans. James Legge'},
+ {text:'Do not impose on others what you yourself do not desire.',author:'Confucius (as recorded in the Analects)',source:'Analects, 15.24 · trans. James Legge'},
+ {text:'Do I contradict myself? Very well then I contradict myself; I am large, I contain multitudes.',author:'Walt Whitman',source:'“Song of Myself,” section 51'},
+ {text:'Tell me, what is it you plan to do with your one wild and precious life?',author:'Mary Oliver',source:'“The Summer Day”'}
 ];
 let quoteIndex=0;
-function showQuote(){const quote=quotes[quoteIndex];$('quoteText').textContent='“'+quote.text+'”';$('quoteAuthor').textContent=quote.author;$('quoteSource').textContent=quote.source;$('quoteCount').textContent=`${quoteIndex+1} of ${quotes.length}`;$('nextQuote').setAttribute('aria-label',`Show another quote. ${quoteIndex+1} of ${quotes.length}.`)}
+function showQuote(){const quote=quotes[quoteIndex];$('quoteText').textContent='“'+quote.text+'”';$('quoteAuthor').textContent=quote.author;$('quoteSource').textContent=quote.source;$('nextQuote').setAttribute('aria-label','Show another quote')}
 function advanceQuote(){quoteIndex=(quoteIndex+1)%quotes.length;showQuote()}
+for(let i=quotes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quotes[i],quotes[j]]=[quotes[j],quotes[i]]}
+const focusWords=['Gratitude','Peace','Patience','Kindness','Breath','Acceptance','Presence','Compassion','Let go','Stillness','Enough','Softening','Clarity','Trust','Release','Listening','Balance','Tenderness','Begin again','I am here.'];
+let lastFocus=-1;
+function chooseFocus(){let next=Math.floor(Math.random()*focusWords.length);if(focusWords.length>1)while(next===lastFocus)next=Math.floor(Math.random()*focusWords.length);lastFocus=next;$('focusWord').textContent=focusWords[next]}
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
 let remaining=900, initial=900, running=false, interval=null, elapsed=0, readyMinutes=0, endsAt=0, audioContext=null;
 let calendarMonth=new Date(); calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
@@ -139,6 +252,13 @@ const themeColors={forest:'#203b32',sunset:'#c56734'};
 const pageColors={forest:'#f3f5ed',sunset:'#fff5e8'};
 function setTheme(theme){if(!themes.includes(theme))return;$('app').dataset.theme=theme;document.body.style.backgroundColor=pageColors[theme];document.querySelector('meta[name="theme-color"]').content=themeColors[theme];try{localStorage.setItem('yogi-theme',theme)}catch(e){}}
 setTheme(savedTheme);
+const alarmOptions=[...document.querySelectorAll('[data-alarm]')];
+const supportsVibration=typeof navigator.vibrate==='function';
+let selectedAlarm='chime';
+try{const storedAlarm=localStorage.getItem('yogi-alarm');if(['chime','bowl','bells','vibration'].includes(storedAlarm)&& (storedAlarm!=='vibration'||supportsVibration))selectedAlarm=storedAlarm}catch(e){}
+if(!supportsVibration){$('vibrationOption').disabled=true;$('vibrationNote').hidden=false;$('vibrationLabel').textContent='Not supported in this browser'}
+function paintAlarmSelection(){alarmOptions.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.alarm===selectedAlarm)))}
+paintAlarmSelection();
 const today=()=>new Date().toLocaleDateString('en-CA');
 const saveData=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const mins=s=>Math.round(s/60);
@@ -177,12 +297,15 @@ function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%6
 function paint(){$('clock').textContent=fmt(remaining)}
 function stop(){if(running){remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));elapsed=initial-remaining}running=false;clearInterval(interval);interval=null;$('duration').disabled=false;$('customDuration').disabled=false;paint();$('start').textContent=remaining<=0?'Finished':'Resume'}
 function unlockAudio(){const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;if(!audioContext)audioContext=new AudioContextClass();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{})}
-function playCompletionChime(){if(!audioContext)return;if(audioContext.state==='suspended'){audioContext.resume().then(playCompletionChime).catch(()=>{});return}if(audioContext.state!=='running')return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,index)=>{const start=now+index*.24,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(frequency,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.11,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+1.45);osc.connect(gain);gain.connect(audioContext.destination);osc.start(start);osc.stop(start+1.5)})}
-function finish(){running=false;clearInterval(interval);interval=null;$('duration').disabled=false;$('customDuration').disabled=false;remaining=0;elapsed=initial;paint();readyMinutes=mins(elapsed);$('timerStatus').textContent='Beautifully done. Take a breath before moving on.';$('save').disabled=readyMinutes<1;$('saveHint').textContent='Your session is ready to save.';$('start').textContent='Finished';playCompletionChime();if('vibrate'in navigator)try{navigator.vibrate([100,90,180])}catch(e){}}
+function playAlarmSound(type){if(!audioContext)return;if(audioContext.state==='suspended'){audioContext.resume().then(()=>playAlarmSound(type)).catch(()=>{});return}if(audioContext.state!=='running')return;const now=audioContext.currentTime;const tones=type==='bowl'?[{f:220,t:0,d:3.1,v:.07},{f:607.2,t:0,d:2.8,v:.026},{f:1188,t:0,d:2.3,v:.012}]:type==='bells'?[{f:659.25,t:0,d:1.2,v:.075},{f:880,t:.38,d:1.2,v:.07},{f:1046.5,t:.76,d:1.5,v:.065}]:[{f:523.25,t:0,d:1.45,v:.09},{f:659.25,t:.24,d:1.45,v:.08},{f:783.99,t:.48,d:1.45,v:.07}];tones.forEach(tone=>{const start=now+tone.t,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(tone.f,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(tone.v,start+.05);gain.gain.exponentialRampToValueAtTime(.0001,start+tone.d);osc.connect(gain);gain.connect(audioContext.destination);osc.start(start);osc.stop(start+tone.d+.05)})}
+alarmOptions.forEach(button=>button.addEventListener('click',()=>{const type=button.dataset.alarm;if(type==='vibration'){if(!supportsVibration)return;try{navigator.vibrate([90,80,150])}catch(e){}selectedAlarm=type;$('alarmStatus').textContent='Previewing vibration only.'}else{selectedAlarm=type;unlockAudio();playAlarmSound(type);$('alarmStatus').textContent='Previewing '+button.querySelector('strong').textContent.toLowerCase()+'.'}try{localStorage.setItem('yogi-alarm',selectedAlarm)}catch(e){}paintAlarmSelection()}));
+function playSelectedAlarm(){if(selectedAlarm==='vibration'){if(supportsVibration)try{navigator.vibrate([100,90,180])}catch(e){}return}playAlarmSound(selectedAlarm)}
+function finish(){running=false;clearInterval(interval);interval=null;$('duration').disabled=false;$('customDuration').disabled=false;remaining=0;elapsed=initial;paint();readyMinutes=mins(elapsed);$('timerStatus').textContent='Beautifully done. Take a breath before moving on.';$('save').disabled=readyMinutes<1;$('saveHint').textContent='Your session is ready to save.';$('start').textContent='Finished';playSelectedAlarm()}
 function tick(){if(!running)return;remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));elapsed=initial-remaining;paint();if(remaining<=0)finish()}
 $('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
 $('nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()};
 $('nextQuote').onclick=advanceQuote;
+$('newFocus').onclick=chooseFocus;
 $('theme').onchange=()=>setTheme($('theme').value);
 function setDuration(minutes){if(!Number.isInteger(minutes)||minutes<1||minutes>180)return;initial=minutes*60;remaining=initial;elapsed=0;readyMinutes=0;paint();$('timerStatus').textContent='A moment just for you.';$('save').disabled=true;$('saveHint').textContent='Complete your meditation timer to unlock saving your session.';$('start').textContent='Begin'}
 $('duration').onchange=()=>{if(running)return;const custom=$('duration').value==='custom';$('customDurationField').hidden=!custom;if(custom){$('customDuration').value='25';setDuration(25)}else setDuration(Number($('duration').value))};
