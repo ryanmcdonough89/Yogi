@@ -239,9 +239,9 @@ let quoteIndex=0;
 function showQuote(){const quote=quotes[quoteIndex];$('quoteText').textContent='“'+quote.text+'”';$('quoteAuthor').textContent=quote.author;$('quoteSource').textContent=quote.source;$('nextQuote').setAttribute('aria-label','Show another quote')}
 function advanceQuote(){quoteIndex=(quoteIndex+1)%quotes.length;showQuote()}
 for(let i=quotes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quotes[i],quotes[j]]=[quotes[j],quotes[i]]}
-const focusWords=['Gratitude','Peace','Patience','Kindness','Breath','Acceptance','Presence','Compassion','Let go','Stillness','Enough','Softening','Clarity','Trust','Release','Listening','Balance','Tenderness','Begin again','I am here.'];
-let lastFocus=-1;
-function chooseFocus(){let next=Math.floor(Math.random()*focusWords.length);if(focusWords.length>1)while(next===lastFocus)next=Math.floor(Math.random()*focusWords.length);lastFocus=next;$('focusWord').textContent=focusWords[next]}
+const focusWords=['Peace','Love','Gratitude','Calm','Presence','Breathe','Stillness','Compassion','Joy','Trust','Acceptance','Balance','Clarity','Patience','Forgiveness','Kindness','Courage','Hope','Harmony','Freedom','Strength','Abundance','Release','Healing','Om'];
+const recentFocuses=[];
+function chooseFocus(){const available=focusWords.filter(word=>!recentFocuses.includes(word));const next=available[Math.floor(Math.random()*available.length)];recentFocuses.unshift(next);if(recentFocuses.length>5)recentFocuses.pop();$('focusWord').textContent=next}
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
 let remaining=900, initial=900, running=false, interval=null, elapsed=0, readyMinutes=0, endsAt=0, audioContext=null;
 let calendarMonth=new Date(); calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);

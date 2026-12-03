@@ -5,7 +5,7 @@ Yogi is a nature-inspired meditation tracker that runs as a Progressive Web App.
 ## Features
 - Preset or custom 1–180 minute meditation timer with selectable soft chime, singing bowl, gentle bells, or vibration where supported. Tapping an option previews it.
 - Daily streak, monthly calendar, minute totals, notes, session history, and export.
-- A random meditation focus picker with 20 gentle words and phrases.
+- A random meditation focus picker with 25 gentle words and phrases; it avoids the five most recent picks.
 - Forest green and Golden Hour color schemes in a separate Appearance section.
 - A tappable quote card that cycles through 100 short quotations with attributed authors and source works; the card shows one quote at a time.
 - Offline app-shell caching after the first successful visit.
