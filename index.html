@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#203b32">
+<title>Still — Meditation Tracker</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Still">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+:root{--bg:#f3f5ed;--paper:#fffefa;--ink:#203b32;--muted:#758278;--sage:#dce8d9;--sage2:#b9cdb8;--moss:#496b55;--line:#e4e9df;--gold:#c6a76a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:22px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 24px}
+.brand{font:600 27px Georgia,serif;letter-spacing:.3px}.tag{font-size:12px;color:var(--moss);background:var(--sage);padding:7px 11px;border-radius:99px}
+h1{font:500 clamp(30px,7vw,43px)/1.1 Georgia,serif;margin:0 0 8px;letter-spacing:-.6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #314b3510}
+.eyebrow{text-transform:uppercase;letter-spacing:1.4px;font-size:10px;color:var(--muted);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--sage);border-radius:16px;padding:14px 12px}.num{font:500 27px Georgia,serif}.label{font-size:11px;color:#526b58;margin-top:2px}
+.progress{height:8px;background:#e8eee5;border-radius:99px;overflow:hidden;margin:10px 0 7px}.bar{height:100%;width:0;background:var(--moss);border-radius:99px;transition:width .3s}
+.timer{text-align:center;padding:18px 0 8px}.clock{font:500 clamp(54px,15vw,76px)/1 Georgia,serif;letter-spacing:-2px;margin:12px 0;color:var(--ink)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.center{justify-content:center}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:99px;padding:12px 18px;background:var(--moss);color:white;font-weight:600;cursor:pointer}
+button.secondary{background:var(--sage);color:var(--ink)}button.ghost{background:transparent;color:var(--moss);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);outline-color:var(--sage2)}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 6px}
+textarea{min-height:78px;resize:vertical}
+.tabs{display:flex;gap:7px;margin:18px 0 12px}.tab{flex:1;padding:10px 8px;font-size:13px;background:transparent;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.session{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.session:last-child{border-bottom:0}
+.session strong{display:block;font-size:14px}.session small{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:22px 8px;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}.day{text-align:center;font-size:10px;color:var(--muted)}.dot{width:27px;height:27px;margin:5px auto 0;border-radius:50%;display:grid;place-items:center;background:#edf0e9;color:#89958a;font-size:11px}.dot.done{background:var(--moss);color:white}
+.month-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 14px}.month-name{font:500 22px Georgia,serif}.month-nav{display:flex;gap:6px}.month-head button{padding:7px 12px}.month-total{background:var(--sage);border-radius:15px;padding:13px 15px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}.month-total strong{font:500 25px Georgia,serif}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-weekday{text-align:center;color:var(--muted);font-size:10px;padding:4px 0}.cal-day{min-height:58px;border:1px solid var(--line);border-radius:11px;background:#fffefa;padding:6px 3px;text-align:center;color:var(--muted);font-size:11px}.cal-day.empty{border-color:transparent;background:transparent}.cal-day.has-session{background:var(--sage);border-color:var(--sage2);color:var(--ink)}.cal-day.today{outline:2px solid var(--gold);outline-offset:1px}.cal-day .day-num{font-weight:650}.cal-day .day-mins{font-size:10px;color:var(--moss);font-weight:700;margin-top:5px}.calendar-legend{font-size:11px;color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
+@media(min-width:600px){.app{padding:32px 28px 56px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{margin:14px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">still<span style="color:var(--gold)">.</span></div><div class="tag">A space to return to yourself</div></header>
+<h1>Find your stillness.</h1><p class="sub">Small moments of presence add up.</p>
+<section class="stats">
+ <div class="stat"><div class="num" id="streak">0</div><div class="label">DAY STREAK</div></div>
+ <div class="stat"><div class="num" id="total">0</div><div class="label">TOTAL MINUTES</div></div>
+ <div class="stat"><div class="num" id="sessions">0</div><div class="label">SESSIONS</div></div>
+</section>
+<section class="card">
+ <div class="row" style="justify-content:space-between"><div class="eyebrow">Daily intention</div><strong id="goalText" style="font-size:13px">0 / 15 min</strong></div>
+ <div class="progress"><div class="bar" id="goalBar"></div></div>
+ <div class="row" style="justify-content:space-between"><small style="color:var(--muted)">Your daily goal</small><small style="color:var(--muted)">15 minutes</small></div>
+ <div class="week" id="week"></div>
+</section>
+<div class="grid2">
+<section class="card">
+ <div class="eyebrow">Your practice</div>
+ <div class="timer"><div class="clock" id="clock">15:00</div><div id="timerStatus" style="color:var(--muted);font-size:13px;margin-bottom:16px">A moment just for you.</div>
+ <div class="row center"><button id="start">Begin</button><button class="secondary" id="reset">Reset</button></div></div>
+ <div class="field"><label for="duration">SESSION LENGTH</label><select id="duration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div>
+ <div class="field"><label for="type">MEDITATION TYPE</label><select id="type"><option>Mindfulness</option><option>Breathwork</option><option>Guided meditation</option><option>Mantra / Sanskrit</option></select></div>
+</section>
+<section class="card">
+ <div class="eyebrow">After your practice</div><h2 style="font:500 24px Georgia,serif;margin:8px 0">A few reflections</h2>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Optional notes to remember how your practice felt.</p>
+ <div class="field"><label for="mood">HOW DO YOU FEEL?</label><select id="mood"><option value="">Choose if you'd like</option><option>Calm</option><option>Focused</option><option>Grounded</option><option>Restless</option><option>Emotional</option><option>Sleepy</option><option>Other</option></select></div>
+ <div class="field"><label for="notes">NOTES (OPTIONAL)</label><textarea id="notes" placeholder="What did you notice? What came up?"></textarea></div>
+ <button id="save" style="width:100%" disabled>Save session</button>
+ <p id="saveHint" style="font-size:11px;color:var(--muted);text-align:center;margin:9px 0 0">Complete your meditation timer to unlock saving your session.</p>
+</section>
+</div>
+<section class="card">
+ <div class="eyebrow">Your consistency</div>
+ <div class="month-head"><button class="secondary" id="prevMonth" aria-label="Previous month">‹</button><div class="month-name" id="calendarMonth">Month</div><button class="secondary" id="nextMonth" aria-label="Next month">›</button></div>
+ <div class="month-total"><div><div class="eyebrow">Monthly meditation</div><div style="font-size:12px;color:var(--muted)">Total time practiced</div></div><strong id="monthMinutes">0 min</strong></div>
+ <div class="calendar" id="calendar"></div>
+ <div class="calendar-legend">Minutes shown on each day reflect all sessions logged that day.</div>
+</section>
+<section class="card">
+ <div class="row" style="justify-content:space-between"><div><div class="eyebrow">Your journey</div><h2 style="font:500 24px Georgia,serif;margin:5px 0 0">Recent sessions</h2></div><button class="ghost" id="export" style="font-size:12px;padding:9px 12px">Export</button></div>
+ <div id="history"><div class="empty">Your sessions will appear here. Begin whenever you're ready.</div></div>
+</section>
+<footer>Your practice is personal. Progress, not perfection.<br>Sessions are saved on this device in this browser.</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), KEY='still-meditation-v1';
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
+let remaining=900, initial=900, running=false, interval=null, elapsed=0, readyMinutes=0;
+let calendarMonth=new Date(); calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const saveData=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const mins=s=>Math.round(s/60);
+function streakCount(){let days=[...new Set(data.map(x=>x.date))].sort().reverse();if(!days.length)return 0;let d=new Date();let t=today();if(days[0]!==t){d.setDate(d.getDate()-1);if(days[0]!==d.toLocaleDateString('en-CA'))return 0}let count=0;for(let day of days){let expected=new Date();expected.setDate(expected.getDate()-count-(days[0]===t?0:1));if(day!==expected.toLocaleDateString('en-CA'))break;count++}return count}
+function renderCalendar(){
+ const y=calendarMonth.getFullYear(), m=calendarMonth.getMonth();
+ $('calendarMonth').textContent=calendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const monthData=data.filter(x=>{let d=new Date(x.date+'T12:00:00');return d.getFullYear()===y&&d.getMonth()===m});
+ const total=monthData.reduce((a,x)=>a+x.minutes,0);
+ $('monthMinutes').textContent=total+' min';
+ const first=new Date(y,m,1), days=new Date(y,m+1,0).getDate(), offset=first.getDay();
+ const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ let out=weekdays.map(d=>`<div class="cal-weekday">${d}</div>`).join('');
+ for(let i=0;i<offset;i++)out+='<div class="cal-day empty"></div>';
+ for(let day=1;day<=days;day++){
+   const key=`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+   const mins=monthData.filter(x=>x.date===key).reduce((a,x)=>a+x.minutes,0);
+   const isToday=key===today();
+   out+=`<div class="cal-day ${mins?'has-session':''} ${isToday?'today':''}"><div class="day-num">${day}</div>${mins?`<div class="day-mins">${mins}m</div>`:''}</div>`;
+ }
+ $('calendar').innerHTML=out;
+}
+function render(){
+ renderCalendar();
+ let total=data.reduce((a,x)=>a+x.minutes,0), todayTotal=data.filter(x=>x.date===today()).reduce((a,x)=>a+x.minutes,0);
+ $('streak').textContent=streakCount();$('total').textContent=total;$('sessions').textContent=data.length;
+ $('goalText').textContent=`${todayTotal} / 15 min`;$('goalBar').style.width=Math.min(100,todayTotal/15*100)+'%';
+ let names=['S','M','T','W','T','F','S'], now=new Date(), start=new Date(now);start.setDate(now.getDate()-6);let out='';
+ for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=d.toLocaleDateString('en-CA');let done=data.some(x=>x.date===key);out+=`<div class="day">${names[d.getDay()]}<div class="dot ${done?'done':''}">${done?'✓':d.getDate()}</div></div>`}
+ $('week').innerHTML=out;
+ $('history').innerHTML=data.length?data.slice().reverse().slice(0,20).map(x=>`<div class="session"><div><strong>${escapeHtml(x.type)} · ${x.minutes} min</strong><small>${new Date(x.created).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${x.mood?' · '+escapeHtml(x.mood):''}</small>${x.notes?`<div style="font-size:12px;margin-top:5px;color:#526b58">${escapeHtml(x.notes)}</div>`:''}</div><button class="ghost delete" data-id="${x.id}" style="padding:6px 10px;font-size:11px;align-self:center">Delete</button></div>`).join(''):'<div class="empty">Your sessions will appear here. Begin whenever you’re ready.</div>';
+ document.querySelectorAll('.delete').forEach(b=>b.onclick=()=>{data=data.filter(x=>x.id!==b.dataset.id);saveData();render()});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function paint(){$('clock').textContent=fmt(remaining)}
+function stop(){running=false;clearInterval(interval);interval=null;$('start').textContent='Resume'}
+function finish(){stop();remaining=0;paint();readyMinutes=mins(elapsed);$('timerStatus').textContent='Beautifully done. Take a breath before moving on.';$('save').disabled=readyMinutes<1;$('saveHint').textContent='Your session is ready to save.';$('start').textContent='Finished'}
+$('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()};
+$('duration').onchange=()=>{if(running)return;initial=Number($('duration').value)*60;remaining=initial;elapsed=0;readyMinutes=0;paint();$('timerStatus').textContent='A moment just for you.';$('save').disabled=true;$('saveHint').textContent='Complete your meditation timer to unlock saving your session.';$('start').textContent='Begin'};
+$('start').onclick=()=>{if(running){stop();return}if(remaining<=0){remaining=initial;elapsed=0}running=true;$('start').textContent='Pause';$('timerStatus').textContent='Stay with your breath.';interval=setInterval(()=>{remaining--;elapsed++;paint();if(remaining<=0)finish()},1000)};
+$('reset').onclick=()=>{stop();remaining=initial;elapsed=0;readyMinutes=0;paint();$('start').textContent='Begin';$('timerStatus').textContent='A moment just for you.';$('save').disabled=true;$('saveHint').textContent='Complete your meditation timer to unlock saving your session.'};
+$('save').onclick=()=>{let m=readyMinutes||Number($('duration').value);if(!m)return;data.push({id:Date.now().toString(),date:today(),created:new Date().toISOString(),minutes:m,type:$('type').value,mood:$('mood').value,notes:$('notes').value.trim()});saveData();render();$('notes').value='';$('mood').value='';$('save').disabled=true;$('saveHint').textContent='Saved. Thank yourself for showing up.';stop();remaining=initial;elapsed=0;readyMinutes=0;paint();$('start').textContent='Begin';$('timerStatus').textContent='A moment just for you.'};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='still-meditation-sessions.json';a.click();URL.revokeObjectURL(url)};
+paint();render();
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body></html>
