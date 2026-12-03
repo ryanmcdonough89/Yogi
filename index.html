@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#203b32">
-<title>Still — Meditation Tracker</title>
+<title>Yogi — Meditation Tracker</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Still">
+<meta name="apple-mobile-web-app-title" content="Yogi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <style>
@@ -39,12 +39,17 @@ textarea{min-height:78px;resize:vertical}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}.day{text-align:center;font-size:10px;color:var(--muted)}.dot{width:27px;height:27px;margin:5px auto 0;border-radius:50%;display:grid;place-items:center;background:#edf0e9;color:#89958a;font-size:11px}.dot.done{background:var(--moss);color:white}
 .month-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 14px}.month-name{font:500 22px Georgia,serif}.month-nav{display:flex;gap:6px}.month-head button{padding:7px 12px}.month-total{background:var(--sage);border-radius:15px;padding:13px 15px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}.month-total strong{font:500 25px Georgia,serif}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-weekday{text-align:center;color:var(--muted);font-size:10px;padding:4px 0}.cal-day{min-height:58px;border:1px solid var(--line);border-radius:11px;background:#fffefa;padding:6px 3px;text-align:center;color:var(--muted);font-size:11px}.cal-day.empty{border-color:transparent;background:transparent}.cal-day.has-session{background:var(--sage);border-color:var(--sage2);color:var(--ink)}.cal-day.today{outline:2px solid var(--gold);outline-offset:1px}.cal-day .day-num{font-weight:650}.cal-day .day-mins{font-size:10px;color:var(--moss);font-weight:700;margin-top:5px}.calendar-legend{font-size:11px;color:var(--muted);margin-top:10px}
 footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
+.app[data-theme="sunset"]{--bg:#fff5e8;--paper:#fffaf1;--ink:#512f26;--muted:#8a6350;--sage:#f8dfac;--sage2:#edbd70;--moss:#c56734;--line:#f1d9be;--gold:#e59a43}
+.app[data-theme="visionary"]{--bg:#150d29;--paper:#21143b;--ink:#fff4e9;--muted:#c4aed8;--sage:#3c245b;--sage2:#8054a4;--moss:#bc70e5;--line:#51386d;--gold:#ffd477;background:radial-gradient(ellipse at 12% 8%,#4a1d6655,transparent 32%),radial-gradient(ellipse at 90% 28%,#125b6c44,transparent 34%),radial-gradient(ellipse at 50% 70%,#7a2e6840,transparent 38%),var(--bg)}
+.app[data-theme="visionary"] .card{background:radial-gradient(ellipse at 100% 0%,#a447c51c,transparent 45%),radial-gradient(ellipse at 0% 100%,#27a4b11c,transparent 45%),var(--paper)}
+.app[data-theme="visionary"] .brand,.app[data-theme="visionary"] h1{background:linear-gradient(100deg,#ff8ccf,#a6a0ff,#74e5ed,#ffd477);color:transparent;background-clip:text}
+.app[data-theme="visionary"] .dot.done{box-shadow:0 0 13px #c879e580}
 @media(min-width:600px){.app{padding:32px 28px 56px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{margin:14px 0}}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div class="brand">still<span style="color:var(--gold)">.</span></div><div class="tag">A space to return to yourself</div></header>
+<div class="app" id="app">
+<header><div class="brand">Yogi</div><div class="tag">A space to return to yourself</div></header>
 <h1>Find your stillness.</h1><p class="sub">Small moments of presence add up.</p>
 <section class="stats">
  <div class="stat"><div class="num" id="streak">0</div><div class="label">DAY STREAK</div></div>
@@ -60,10 +65,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
 <div class="grid2">
 <section class="card">
  <div class="eyebrow">Your practice</div>
- <div class="timer"><div class="clock" id="clock">15:00</div><div id="timerStatus" style="color:var(--muted);font-size:13px;margin-bottom:16px">A moment just for you.</div>
- <div class="row center"><button id="start">Begin</button><button class="secondary" id="reset">Reset</button></div></div>
+ <div class="timer"><div class="clock" id="clock">15:00</div><div id="timerStatus" aria-live="polite" style="color:var(--muted);font-size:13px;margin-bottom:16px">A moment just for you.</div>
+ <div class="row center"><button id="start">Begin</button><button class="secondary" id="reset">Reset</button></div><div style="font-size:11px;color:var(--muted);margin-top:10px">A soft chime plays when time is up; vibration works on supported devices. Keep Yogi open for the cue.</div></div>
  <div class="field"><label for="duration">SESSION LENGTH</label><select id="duration"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div>
- <div class="field"><label for="type">MEDITATION TYPE</label><select id="type"><option>Mindfulness</option><option>Breathwork</option><option>Guided meditation</option><option>Mantra / Sanskrit</option></select></div>
+ <div class="field"><label for="theme">COLOR SCHEME</label><select id="theme"><option value="forest">Forest green</option><option value="sunset">Golden hour</option><option value="visionary">Visionary multicolor</option></select></div>
 </section>
 <section class="card">
  <div class="eyebrow">After your practice</div><h2 style="font:500 24px Georgia,serif;margin:8px 0">A few reflections</h2>
@@ -91,8 +96,15 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0 0}
 (()=>{
 const $=id=>document.getElementById(id), KEY='still-meditation-v1';
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
-let remaining=900, initial=900, running=false, interval=null, elapsed=0, readyMinutes=0;
+let remaining=900, initial=900, running=false, interval=null, elapsed=0, readyMinutes=0, endsAt=0, audioContext=null;
 let calendarMonth=new Date(); calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+const themes=['forest','sunset','visionary'];
+let savedTheme='forest';try{const stored=localStorage.getItem('yogi-theme');if(themes.includes(stored))savedTheme=stored}catch(e){}
+$('theme').value=savedTheme;
+const themeColors={forest:'#203b32',sunset:'#c56734',visionary:'#150d29'};
+const pageColors={forest:'#f3f5ed',sunset:'#fff5e8',visionary:'#150d29'};
+function setTheme(theme){if(!themes.includes(theme))return;$('app').dataset.theme=theme;document.body.style.backgroundColor=pageColors[theme];document.querySelector('meta[name="theme-color"]').content=themeColors[theme];try{localStorage.setItem('yogi-theme',theme)}catch(e){}}
+setTheme(savedTheme);
 const today=()=>new Date().toLocaleDateString('en-CA');
 const saveData=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const mins=s=>Math.round(s/60);
@@ -123,20 +135,25 @@ function render(){
  let names=['S','M','T','W','T','F','S'], now=new Date(), start=new Date(now);start.setDate(now.getDate()-6);let out='';
  for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=d.toLocaleDateString('en-CA');let done=data.some(x=>x.date===key);out+=`<div class="day">${names[d.getDay()]}<div class="dot ${done?'done':''}">${done?'✓':d.getDate()}</div></div>`}
  $('week').innerHTML=out;
- $('history').innerHTML=data.length?data.slice().reverse().slice(0,20).map(x=>`<div class="session"><div><strong>${escapeHtml(x.type)} · ${x.minutes} min</strong><small>${new Date(x.created).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${x.mood?' · '+escapeHtml(x.mood):''}</small>${x.notes?`<div style="font-size:12px;margin-top:5px;color:#526b58">${escapeHtml(x.notes)}</div>`:''}</div><button class="ghost delete" data-id="${x.id}" style="padding:6px 10px;font-size:11px;align-self:center">Delete</button></div>`).join(''):'<div class="empty">Your sessions will appear here. Begin whenever you’re ready.</div>';
+ $('history').innerHTML=data.length?data.slice().reverse().slice(0,20).map(x=>`<div class="session"><div><strong>${x.minutes} min session</strong><small>${new Date(x.created).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${x.mood?' · '+escapeHtml(x.mood):''}</small>${x.notes?`<div style="font-size:12px;margin-top:5px;color:#526b58">${escapeHtml(x.notes)}</div>`:''}</div><button class="ghost delete" data-id="${x.id}" style="padding:6px 10px;font-size:11px;align-self:center">Delete</button></div>`).join(''):'<div class="empty">Your sessions will appear here. Begin whenever you’re ready.</div>';
  document.querySelectorAll('.delete').forEach(b=>b.onclick=()=>{data=data.filter(x=>x.id!==b.dataset.id);saveData();render()});
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 function paint(){$('clock').textContent=fmt(remaining)}
-function stop(){running=false;clearInterval(interval);interval=null;$('start').textContent='Resume'}
-function finish(){stop();remaining=0;paint();readyMinutes=mins(elapsed);$('timerStatus').textContent='Beautifully done. Take a breath before moving on.';$('save').disabled=readyMinutes<1;$('saveHint').textContent='Your session is ready to save.';$('start').textContent='Finished'}
+function stop(){if(running){remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));elapsed=initial-remaining}running=false;clearInterval(interval);interval=null;paint();$('start').textContent=remaining<=0?'Finished':'Resume'}
+function unlockAudio(){const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;if(!audioContext)audioContext=new AudioContextClass();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{})}
+function playCompletionChime(){if(!audioContext)return;if(audioContext.state==='suspended'){audioContext.resume().then(playCompletionChime).catch(()=>{});return}if(audioContext.state!=='running')return;const now=audioContext.currentTime;[523.25,659.25,783.99].forEach((frequency,index)=>{const start=now+index*.24,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(frequency,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.11,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+1.45);osc.connect(gain);gain.connect(audioContext.destination);osc.start(start);osc.stop(start+1.5)})}
+function finish(){running=false;clearInterval(interval);interval=null;remaining=0;elapsed=initial;paint();readyMinutes=mins(elapsed);$('timerStatus').textContent='Beautifully done. Take a breath before moving on.';$('save').disabled=readyMinutes<1;$('saveHint').textContent='Your session is ready to save.';$('start').textContent='Finished';playCompletionChime();if('vibrate'in navigator)try{navigator.vibrate([100,90,180])}catch(e){}}
+function tick(){if(!running)return;remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));elapsed=initial-remaining;paint();if(remaining<=0)finish()}
 $('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
 $('nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()};
+$('theme').onchange=()=>setTheme($('theme').value);
 $('duration').onchange=()=>{if(running)return;initial=Number($('duration').value)*60;remaining=initial;elapsed=0;readyMinutes=0;paint();$('timerStatus').textContent='A moment just for you.';$('save').disabled=true;$('saveHint').textContent='Complete your meditation timer to unlock saving your session.';$('start').textContent='Begin'};
-$('start').onclick=()=>{if(running){stop();return}if(remaining<=0){remaining=initial;elapsed=0}running=true;$('start').textContent='Pause';$('timerStatus').textContent='Stay with your breath.';interval=setInterval(()=>{remaining--;elapsed++;paint();if(remaining<=0)finish()},1000)};
+document.addEventListener('visibilitychange',()=>{if(running&&!document.hidden)tick()});
+$('start').onclick=()=>{if(running){stop();if(remaining<=0)finish();return}unlockAudio();if(remaining<=0){remaining=initial;elapsed=0}endsAt=Date.now()+remaining*1000;running=true;$('start').textContent='Pause';$('timerStatus').textContent='Stay with your breath.';tick();interval=setInterval(tick,250)};
 $('reset').onclick=()=>{stop();remaining=initial;elapsed=0;readyMinutes=0;paint();$('start').textContent='Begin';$('timerStatus').textContent='A moment just for you.';$('save').disabled=true;$('saveHint').textContent='Complete your meditation timer to unlock saving your session.'};
-$('save').onclick=()=>{let m=readyMinutes||Number($('duration').value);if(!m)return;data.push({id:Date.now().toString(),date:today(),created:new Date().toISOString(),minutes:m,type:$('type').value,mood:$('mood').value,notes:$('notes').value.trim()});saveData();render();$('notes').value='';$('mood').value='';$('save').disabled=true;$('saveHint').textContent='Saved. Thank yourself for showing up.';stop();remaining=initial;elapsed=0;readyMinutes=0;paint();$('start').textContent='Begin';$('timerStatus').textContent='A moment just for you.'};
+$('save').onclick=()=>{let m=readyMinutes||Number($('duration').value);if(!m)return;data.push({id:Date.now().toString(),date:today(),created:new Date().toISOString(),minutes:m,mood:$('mood').value,notes:$('notes').value.trim()});saveData();render();$('notes').value='';$('mood').value='';$('save').disabled=true;$('saveHint').textContent='Saved. Thank yourself for showing up.';stop();remaining=initial;elapsed=0;readyMinutes=0;paint();$('start').textContent='Begin';$('timerStatus').textContent='A moment just for you.'};
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='still-meditation-sessions.json';a.click();URL.revokeObjectURL(url)};
 paint();render();
 })();

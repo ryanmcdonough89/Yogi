@@ -1,4 +1,4 @@
-const CACHE = "still-meditation-v1";
+const CACHE = "yogi-meditation-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
